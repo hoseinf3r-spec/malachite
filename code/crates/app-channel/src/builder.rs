@@ -1001,7 +1001,19 @@ mod tests {
         unreachable!()
     }
 
-    struct Config;
+    struct Config {
+        consensus: malachitebft_config::ConsensusConfig,
+        value_sync: malachitebft_config::ValueSyncConfig,
+    }
+
+    impl Default for Config {
+        fn default() -> Self {
+            Self {
+                consensus: malachitebft_config::ConsensusConfig::default(),
+                value_sync: malachitebft_config::ValueSyncConfig::default(),
+            }
+        }
+    }
 
     impl NodeConfig for Config {
         fn moniker(&self) -> &str {
@@ -1009,19 +1021,19 @@ mod tests {
         }
 
         fn consensus(&self) -> &malachitebft_config::ConsensusConfig {
-            todo!()
+            &self.consensus
         }
 
         fn consensus_mut(&mut self) -> &mut malachitebft_config::ConsensusConfig {
-            todo!()
+            &mut self.consensus
         }
 
         fn value_sync(&self) -> &malachitebft_config::ValueSyncConfig {
-            todo!()
+            &self.value_sync
         }
 
         fn value_sync_mut(&mut self) -> &mut malachitebft_config::ValueSyncConfig {
-            todo!()
+            &mut self.value_sync
         }
     }
 
